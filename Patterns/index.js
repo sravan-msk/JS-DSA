@@ -230,7 +230,73 @@ function pattern18(n) {
     console.log(row);
   }
 }
-function pattern19(n) {}
+function pattern19(n) {
+  let space = 0;
+  for (let i = 1; i <= n; i++) {
+    let row = "";
+    //stars
+    for (let j = 1; j <= n - i + 1; j++) {
+      row += "*";
+    }
+    //space
+    for (let j = 1; j <= space; j++) {
+      row += " ";
+    }
+    //star
+    for (let j = 1; j <= n - i + 1; j++) {
+      row += "*";
+    }
+    console.log(row);
+    space += 2;
+  }
+  let sf = n * 2 - 2;
+  for (let i = 1; i <= n; i++) {
+    let row = "";
+    //stars
+    for (let j = 1; j <= i; j++) {
+      row += "*";
+    }
+    for (j = 1; j <= sf; j++) {
+      row += " ";
+    }
+    //stars
+    for (let j = 1; j <= i; j++) {
+      row += "*";
+    }
+    console.log(`${row}`);
+    sf -= 2;
+  }
+}
+function pattern20(n) {
+  let start = 0;
+  let space = 2 * n - 2;
+  for (let i = 1; i <= 2 * n - 1; i++) {
+    let row = "";
+    if (i <= n) {
+      start = i;
+    } else {
+      start = 2 * n - i;
+    }
+    //star
+    for (let j = 1; j <= start; j++) {
+      row += "*";
+    }
+    //space
+    for (let j = 1; j <= space; j++) {
+      row += " ";
+    }
+    //star
+    for (let j = 1; j <= start; j++) {
+      row += "*";
+    }
+    console.log(row);
+    if (i >= n) {
+      space += 2;
+    } else {
+      space -= 2;
+    }
+  }
+}
 function pattern21(n) {
   for (let i = 1; i <= n; i++) {
     let row = "";
@@ -244,4 +310,26 @@ function pattern21(n) {
     console.log(row);
   }
 }
-pattern18(5);
+function pattern22(n) {
+  for (let i = 0; i < 2 * n - 1; i++) {
+    let row = "";
+    for (let j = 0; j < 2 * n - 1; j++) {
+      // Calculate distance from top
+      let top = i;
+      // Calculate distance from left
+      let left = j;
+      // Calculate distance from bottom
+      let bottom = 2 * n - 2 - i;
+      // Calculate distance from right
+      let right = 2 * n - 2 - j;
+
+      // Take the minimum of all four distances
+      let minDist = Math.min(top, bottom, left, right);
+
+      // Append number (starts with n at border, decreases inside)
+      row += n - minDist + " ";
+    }
+    console.log(row);
+  }
+}
+pattern22(4);
