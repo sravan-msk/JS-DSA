@@ -123,7 +123,20 @@ function pattern10(n) {
   }
 }
 function pattern11(n) {
-  for (let i = 1; i <= n; i++) {}
+  let start = 1;
+  for (let i = 1; i <= n; i++) {
+    let row = "";
+    if (i % 2 == 0) {
+      start = 0;
+    } else {
+      start = 1;
+    }
+    for (let j = 1; j <= i; j++) {
+      row += start;
+      start = 1 - start;
+    }
+    console.log(row);
+  }
 }
 function pattern12(n) {
   let space = 2 * n;
@@ -156,8 +169,62 @@ function pattern13(n) {
   }
 }
 function pattern14(n) {
-  for (let i = 'A'; i <= 'Z'; i++) {
-    console.log(i);
+  // console.log(String.fromCharCode(66));
+  // console.log(String.fromCharCode(i+65));
+  for (let i = 0; i < n; i++) {
+    let row = "";
+    for (let j = 0; j <= i; j++) {
+      row += String.fromCharCode(j + 65);
+    }
+    console.log(row);
   }
 }
-pattern14(5);
+function pattern15(n) {
+  for (let i = 0; i < n; i++) {
+    let row = "";
+    for (let j = 0; j <= n - i - 1; j++) {
+      row += String.fromCharCode(j + 65);
+    }
+    console.log(row);
+  }
+}
+function pattern16(n) {
+  for (let i = 0; i < n; i++) {
+    let row = "";
+    for (let j = 0; j <= i; j++) {
+      row += String.fromCharCode(i + 65);
+    }
+    console.log(row);
+  }
+}
+function pattern17(n) {
+  for (let i = 1; i <= n; i++) {
+    let start = String.fromCharCode(65+i-1);
+    let row = "";
+    let breakpoint = (2 * i - 1) / 2;
+    for (let j = 1; j <= 2 * i - 1; j++) {
+      row += start;
+      if (j <= breakpoint) {
+        start++;
+      } else {
+        start--;
+      }
+    }
+    console.log(`${i}--> breakpoint --> ${breakpoint} ${row}-->${start}`);
+  }
+}
+function pattern19(n) {}
+function pattern21(n) {
+  for (let i = 1; i <= n; i++) {
+    let row = "";
+    for (let j = 1; j <= n; j++) {
+      if (i == 1 || j == 1 || i == n || j == n) {
+        row += "*";
+      } else {
+        row += " ";
+      }
+    }
+    console.log(row);
+  }
+}
+pattern17(5);
